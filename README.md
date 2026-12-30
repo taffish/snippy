@@ -5,9 +5,20 @@ alignments from results that share a reference.
 
 > If you use TAFFISH in your research, please [cite the TAFFISH paper](https://doi.org/10.1093/bioinformatics/btag825).
 
-**TAFFISH Tool** · `snippy` · `5.0.0-r1` · [Upstream](https://github.com/tseemann/snippy/releases/tag/v5.0.0) · [TAFFISH Hub](https://taffish.github.io/en/browse/)
+**TAFFISH Tool** · `snippy` · `5.0.0-r1` · [Upstream](https://github.com/tseemann/snippy/releases/tag/v5.0.0) · [TAFFISH Hub](https://taffish.github.io/en/apps/snippy/5.0.0-r1/)
 
 **[Installation](#installation) · [Data and Databases](#data-and-databases) · [Quick Start](#quick-start) · [Usage](#usage) · [Inputs and Outputs](#inputs-and-outputs) · [Technical Details](#technical-details) · [Citation](#license-and-citation)**
+
+## What's Included
+
+Snippy 5.0.0 defaults to `snippy`. Companion tools cover alignment cleanup and variant reports.
+
+- `snippy-core` combines results and `snippy-clean_full_aln` cleans a full alignment. `snippy-multi` prints shell commands for review.
+- VCF utilities include `snippy-vcf_report`, `snippy-vcf_to_tab` and `snippy-vcf_extract_subs` for reports, tabular exports and substitutions.
+
+Use fresh directories and prefixes. The `--force` option can overwrite files in the current directory, and `--cleanup` can remove BAM, raw VCF and index files even with `--all-files`.
+
+The `snippy-fasta_to_bed` converter writes BED intervals. Its `--outfile` option can truncate an existing file before the input is checked.
 
 ## Installation
 
@@ -17,7 +28,7 @@ This package targets `linux/amd64`. Docker and Podman explicitly request
 that platform. Other architectures need working amd64 emulation.
 Use native amd64 Linux if emulation fails. Check the backend before writing data.
 
-Once indexed, update your personal index and install this version. You need
+Update your personal index and install this version. You need
 network access to fetch the index, package and container image. Once the
 image or SIF is ready locally, the file examples need no network access.
 
@@ -129,7 +140,7 @@ program, `snippy`. Command dispatch still applies. To select another
 executable, put its name immediately after `taf-snippy-v5.0.0-r1`. Some
 native helper programs print their usage and return 1 for `--help`.
 
-Once indexed, look for this version in [TAFFISH Hub](https://taffish.github.io/en/browse/) for help and any available structured guides.
+See this version on [TAFFISH Hub](https://taffish.github.io/en/apps/snippy/5.0.0-r1/) for help and any available structured guides.
 
 ### Preview sample commands
 
