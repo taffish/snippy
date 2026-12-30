@@ -1,0 +1,34 @@
+snpEff 4.3t by Pablo Cingolani and contributors
+
+This directory contains the unmodified snpEff.jar from Bioconda package
+snpeff 4.3.1t, build hdfd78af_5. The package name uses Conda version
+ordering. The upstream revision is 4.3t. The JAR's SHA-256 is
+1f87d6bc2777e0ad7158b56e888d919ea26fc6b40156f7024cddfd0011158fe2.
+
+snpEff is licensed under the GNU Lesser General Public License version 3.
+Read /usr/share/common-licenses/LGPL-3 and /usr/share/common-licenses/GPL-3.
+Separate components in the JAR retain their own terms and notices.
+
+Get the upstream source and build materials at no charge from
+https://github.com/pcingola/SnpEff/tree/1e988add3819717fdf753e106f0689285c1c630f
+
+To retrieve the same revision with Git, use an unused directory name.
+
+  git clone --depth 1 --branch v4.3t https://github.com/pcingola/SnpEff.git SnpEff-4.3t
+  git -C SnpEff-4.3t rev-parse HEAD
+
+Check that HEAD equals 1e988add3819717fdf753e106f0689285c1c630f.
+The tree contains src/main/java, src/main/resources, pom.xml, lib/,
+README_release.txt, scripts_build/make.bds and scripts_build/make.sh.
+See pom.xml for the license, dependencies and Java 8 Maven assembly,
+and the snpEff section of scripts_build/make.sh for the JAR build.
+The release scripts also perform unrelated operations. Review them first.
+The original build used JDK 1.8.0_151. Some historical dependency
+repositories may have moved.
+
+For the binary source URL, checksums and packaging steps, see
+/opt/snippy/share/doc/conda.sha256 and
+/opt/snippy/share/licenses/snpeff-4.3.1t-hdfd78af_5/recipe/.
+The recipe's core ZIP contains prebuilt software. Use the Git revision
+above for editable source. Keep these directions with the JAR and
+maintain access to the corresponding source when redistributing.
