@@ -54,7 +54,7 @@ RUN set -eux; \
     find /opt/conda -type d -name '__pycache__' -prune -exec rm -rf '{}' +
 
 USER root
-# v5.0.0 was not in Bioconda when this package was built. Install the original
+# Install Snippy v5.1.0 from its pinned Git commit. Keep the original
 # scripts with their relative layout. Include the corresponding source for
 # Core-SNP-filter v0.2.1. Exclude upstream datasets, demos and benchmarks.
 # Never substitute a moving branch or skip a digest on a failed download.
@@ -69,7 +69,7 @@ RUN set -eux; \
       sha256sum -c "$manifest"; \
     }; \
     cd /opt/snippy; \
-    fetch_files tseemann/snippy/efa7b127d1f287562bde4bb50b4d50c28f3147cf share/doc/upstream.sha256; \
+    fetch_files tseemann/snippy/49c44ba3dc40a9a5f67757312d500ed37b79d008 share/doc/upstream.sha256; \
     chmod 0755 bin/*; cp LICENSE share/licenses/snippy.LICENSE; \
     mkdir -p share/core-snp-filter/src; cd share/core-snp-filter; \
     fetch_files rrwick/Core-SNP-filter/8ce782e2a50bd1e02c854f4894643b7ce0dbc812 ../doc/core-snp-filter.sha256

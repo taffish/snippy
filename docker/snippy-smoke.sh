@@ -16,7 +16,7 @@ run_helpers() {
   local exe
   for exe in snippy snippy-core snippy-clean_full_aln snippy-fasta_to_bed \
              snippy-vcf_extract_subs snippy-vcf_report snippy-vcf_to_tab; do
-    "$exe" --version | grep -Fx "$exe 5.0.0" >/dev/null
+    "$exe" --version | grep -Fx "$exe 5.1.0" >/dev/null
   done
   snippy --help 2>&1 | grep -F -- '--all-files' >/dev/null
   snippy-multi --help 2>&1 | grep -F 'ISOLATES' >/dev/null

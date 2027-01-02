@@ -1,7 +1,7 @@
 [package]
 name = "snippy"
 kind = "tool"
-version = "5.0.0"
+version = "5.1.0"
 release = 1
 license = "Apache-2.0"
 main = "src/main.taf"
@@ -17,24 +17,24 @@ pipe = true
 command_mode = true
 
 [container]
-image = "ghcr.io/taffish/snippy:5.0.0-r1"
+image = "ghcr.io/taffish/snippy:5.1.0-r1"
 dockerfile = "docker/Dockerfile"
-build_platforms = "linux/amd64"
+build_platforms = "linux/amd64,linux/arm64"
 
 [meta]
 domain = "bio"
 categories = ["microbial-genomics", "variant-calling", "snp", "core-genome", "alignment"]
 keywords = ["Snippy", "snippy", "haploid variant calling", "SNP", "core genome alignment", "bacterial genomics", "freebayes", "bwa", "snippy-core", "snippy-multi"]
-description = "Snippy 5.0.0 runtime for rapid haploid SNP/indel calling and core genome alignment from Snippy outputs."
+description = "Snippy 5.1.0 runtime for rapid haploid SNP/indel calling and core genome alignment from Snippy outputs."
 
 [upstream]
 name = "Snippy"
 type = "github"
 repo = "tseemann/snippy"
-version = "5.0.0"
+version = "5.1.0"
 license = "GPL-2.0-only"
-tag = "v5.0.0"
-release = "https://github.com/tseemann/snippy/releases/tag/v5.0.0"
+tag = "v5.1.0"
+release = "https://github.com/tseemann/snippy/tree/v5.1.0"
 homepage = "https://github.com/tseemann/snippy"
 watch = "tags"
 strip_prefix = "v"

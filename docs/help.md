@@ -1,4 +1,4 @@
-snippy 5.0.0-r1
+snippy 5.1.0-r1
 
 Snippy calls haploid variants and combines runs against the same reference.
 
@@ -11,22 +11,21 @@ Usage:
   taf-snippy snippy-core --check    Check alignment dependencies
 
 Use -- before options for the default snippy command. Name any helper first.
-Supply your own local files. Work in a new writable directory with copies of
-your inputs and backups elsewhere. The wrapper binds your working directory
-and home. Keep files in those mounts and use simple names without spaces.
+Use a new writable work folder. Keep local input copies outside a fresh --outdir.
+Keep backups elsewhere. Use names without spaces in the mounted work folder and home.
 No external database is needed. Snippy can build a per-run snpEff database
 under reference/ from supported features in GenBank or EMBL input.
 
 Protect existing files
-  Use a fresh --outdir every time. Avoid --force. It overwrites matching
-  files and can leave stale ones. If it cannot enter an existing directory,
-  snippy --force can exit 0 and replace files such as ref.fa and snps.tab
-  in the current directory. Check the actual result path and input hashes.
-  Give snippy-core a fresh --prefix and check every input folder first.
-  It can replace PREFIX.ref.fa before failing on a missing or duplicate
-  folder. Keep references and prior results away from its output names.
-  Use new paths for > and --outfile. Check stderr and output contents,
-  even on exit 0. Rerun failures in a fresh directory.
+  Avoid snippy --force. It can replace matching files and leave stale ones.
+  If --reference points to reference/ref.fa in a reused --outdir, --force can
+  empty that input and leave an empty reference/ref.gff before exit 2. Version
+  5.1.0 stops if it cannot enter the directory. Check paths, permissions and logs.
+  Give snippy-core a fresh --prefix away from inputs. Check folders first.
+  It can replace PREFIX.ref.fa before failing on a missing or duplicate folder.
+  If --ref points to PREFIX.ref.fa, snippy-core can empty the reference and exit 2.
+  Use new paths for > and --outfile. Check input hashes, stderr and outputs
+  even on exit 0. Restore lost files from backup and retry in a new folder.
 
 Examples
   taf-snippy -- --cpus 1 --ram 1 --outdir one --ref ref.fa --ctgs ctgs1.fa
@@ -38,8 +37,9 @@ Examples
 Use FASTA, GenBank or EMBL for --ref. A GFF file with embedded FASTA fails.
 Choose one input mode per run. Replace --ctgs FILE with --se FILE, paired
 --R1 FILE --R2 FILE, --peil FILE for interleaved reads, or --bam FILE.
-Small VMs can fail at samtools sort with the default --ram 8. The examples
-use a smaller budget for tiny files. Check available memory and snps.log.
+Values below 1 for --subsample conflict with --bam or --ctgs. Keep
+--minfrac between 0 and 1. Check available memory and snps.log. The examples
+use a smaller budget than the default --ram 8 for tiny files.
 In v5, --mincov 0 and --minfrac 0 select automatic settings.
 
 The default snps prefix gives .vcf, .tab, .bam, .bam.bai, .raw.vcf,
@@ -51,6 +51,7 @@ Check core.full.aln, core.aln and core.txt. --fuzzy defaults to 0.95.
 Legacy --noref is ignored and --aformat leaves FASTA output unchanged.
 snippy-multi reads tab-separated ID and one or two file paths per row.
 It prints shell commands with absolute input paths. Review before use.
+The last line uses reference/ref.fa from the first ID in sorted order.
 snippy-clean_full_aln needs a file or - for stdin. Without arguments it prints usage.
 
 Other helpers
@@ -74,7 +75,8 @@ snippy-vcf_extract_subs --ref prints usage and exits 0. Omit --ref.
 A missing input can give exit 0 and empty or header-only output from
 snippy-clean_full_aln or any of the three VCF helpers. Check readability,
 headers and expected records. snippy-fasta_to_bed opens --outfile first.
-An absent input can truncate that file. Omitting all inputs can exit 0.
+A missing input can truncate it. Omitting all inputs can give exit 0.
+If --outfile points to an input, the tool can empty that input and exit 0.
 Some helper --help requests print usage and exit 1.
 
 Backends
@@ -82,8 +84,7 @@ Backends
   TAFFISH_CONTAINER_BACKEND=podman taf-snippy snippy --check
   TAFFISH_CONTAINER_BACKEND=apptainer taf-snippy snippy --check
 
-This package targets linux/amd64. Docker and Podman request that platform.
-On other hosts they require working amd64 emulation. Use native amd64 if
-emulation fails. Run Apptainer on compatible Linux. Verify output ownership.
+Docker and Podman use native linux/amd64 or linux/arm64. Apptainer was
+checked on Linux amd64. Verify output ownership inside and outside the tool.
 On Linux use your UID and GID with Docker. Rootless Podman default mapping
 worked here. Adding --userns keep-id alone can leave read-only host files.
