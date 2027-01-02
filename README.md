@@ -9,7 +9,7 @@ Snippy is developed by the [Snippy project](https://github.com/tseemann/snippy/t
 
 **TAFFISH Tool** · `snippy` · `5.1.0-r1`
 
-📖 **Usage guide** — Explore commands and parameters on [TAFFISH Hub](https://taffish.github.io/en/apps/snippy/5.1.0-r1/).\
+📖 **Usage guide** — See how to install and use this version on [TAFFISH Hub](https://taffish.github.io/en/apps/snippy/5.1.0-r1/).\
 📦 **Container images** — Available on [Docker Hub](https://hub.docker.com/r/taffish/snippy) and [GHCR](https://github.com/taffish/snippy/pkgs/container/snippy).
 
 **[Installation](#installation) · [Data and Databases](#data-and-databases) · [Quick Start](#quick-start) · [Usage](#usage) · [Inputs and Outputs](#inputs-and-outputs) · [Technical Details](#technical-details) · [Citation](#license-and-citation)**
