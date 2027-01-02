@@ -3,9 +3,14 @@
 Snippy calls haploid variants from reads or contigs and builds core genome
 alignments from results that share a reference.
 
-> If you use TAFFISH in your research, please [cite the TAFFISH paper](https://doi.org/10.1093/bioinformatics/btag825).
+Snippy is developed by the [Snippy project](https://github.com/tseemann/snippy/tree/v5.1.0). [TAFFISH](https://taffish.com) maintains this package and its container images.
 
-**TAFFISH Tool** · `snippy` · `5.1.0-r1` · [Upstream](https://github.com/tseemann/snippy/tree/v5.1.0) · [TAFFISH Hub](https://taffish.github.io/en/browse/)
+> If you find TAFFISH useful in your research, please [cite our paper](https://doi.org/10.1093/bioinformatics/btag825).
+
+**TAFFISH Tool** · `snippy` · `5.1.0-r1`
+
+📖 **Usage guide** — Explore commands and parameters on [TAFFISH Hub](https://taffish.github.io/en/apps/snippy/5.1.0-r1/).\
+📦 **Container images** — Available on [Docker Hub](https://hub.docker.com/r/taffish/snippy) and [GHCR](https://github.com/taffish/snippy/pkgs/container/snippy).
 
 **[Installation](#installation) · [Data and Databases](#data-and-databases) · [Quick Start](#quick-start) · [Usage](#usage) · [Inputs and Outputs](#inputs-and-outputs) · [Technical Details](#technical-details) · [Citation](#license-and-citation)**
 
@@ -28,7 +33,7 @@ Docker and Podman use the native `linux/amd64` or `linux/arm64` image.
 This release removes the forced amd64 selection in version 5.0.0-r1.
 The Apptainer checks use native Linux amd64.
 
-Once indexed, update your personal index and install this version. You need
+Update your personal index and install this version. You need
 network access to fetch the index, package and container image. Once the
 image or SIF is ready locally, the file examples need no network access.
 
@@ -143,7 +148,7 @@ program, `snippy`. Command dispatch still applies. To select another
 executable, put its name immediately after `taf-snippy-v5.1.0-r1`. Some
 native helper programs print their usage and return 1 for `--help`.
 
-After indexing, find `snippy` `5.1.0-r1` in [TAFFISH Hub](https://taffish.github.io/en/browse/) for help and any available structured guides.
+See [this release on TAFFISH Hub](https://taffish.github.io/en/apps/snippy/5.1.0-r1/) for package help and the usage guide.
 
 ### Preview sample commands
 
